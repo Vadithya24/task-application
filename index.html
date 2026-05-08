@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Task App Auth</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+  <h1>Task App</h1>
+
+  <div class="card view" id="registerView">
+    <h2>Register</h2>
+    <input type="text" id="regUsername" placeholder="Username">
+    <div class="password-input-wrapper">
+      <input type="password" id="regPassword" placeholder="Password">
+      <button type="button" class="password-toggle" onclick="togglePasswordVisibility('regPassword')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+          <circle cx="12" cy="12" r="3"></circle>
+        </svg>
+      </button>
+    </div>
+    <div class="auth-actions">
+      <button onclick="registerUser()">Register</button>
+      <button class="secondary" onclick="showView('loginView')">Login</button>
+    </div>
+    <p id="registerMsg"></p>
+  </div>
+
+  <div class="card view hidden" id="loginView">
+    <h2>Login</h2>
+    <input type="text" id="loginUsername" placeholder="Username">
+    <div class="password-input-wrapper">
+      <input type="password" id="loginPassword" placeholder="Password">
+      <button type="button" class="password-toggle" onclick="togglePasswordVisibility('loginPassword')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+          <circle cx="12" cy="12" r="3"></circle>
+        </svg>
+      </button>
+    </div>
+    <div class="auth-actions">
+      <button onclick="loginUser()">Login</button>
+      <button class="secondary" onclick="showView('registerView')">Register</button>
+    </div>
+    <p id="loginMsg"></p>
+  </div>
+
+  <div class="card view hidden" id="taskView">
+    <div class="task-header">
+      <h2>Tasks</h2>
+      <button class="secondary" onclick="logoutUser()">Logout</button>
+    </div>
+    <div class="task-actions">
+      <input type="text" id="taskInput" placeholder="Add a new task">
+      <button onclick="addTask()">Add Task</button>
+      <button class="secondary" onclick="loadTasks()">Refresh</button>
+    </div>
+    <p id="logoutMsg"></p>
+    <p id="taskMsg"></p>
+    <ul id="taskList" class="task-list"></ul>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
